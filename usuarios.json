@@ -5,10 +5,10 @@
    "login": "admin",
    "nome": "Administrador",
    "perfil": "admin",
-   "salt": "4jyXwoZXvz2tsby+jsOcfQ==",
+   "salt": "PBTqImMLcxgaw6nclVBP5A==",
    "iter": 310000,
-   "iv": "VVJ7KkUFqFedip5R",
-   "chave": "kjtKqOSFreUC8t6LBRfVnx8j2qkMwMCIbovoGCWxMnN5swcmVLXFvEw9lxV/EUv0"
+   "iv": "xeBQXvi6Zjqy0h2y",
+   "chave": "6jytBQVMfy267y69y2DqvETIexYUue6hMVUyvV23zWEhqk3ipjBkR3R/TP2CPkge"
   }
  ]
 }
