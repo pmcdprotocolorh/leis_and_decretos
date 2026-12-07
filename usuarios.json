@@ -2,7 +2,7 @@
  "versao": 1,
  "usuarios": [
   {
-   "login": "admin",
+   "login": "rafael",
    "nome": "Administrador",
    "perfil": "admin",
    "salt": "PBTqImMLcxgaw6nclVBP5A==",
