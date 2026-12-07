@@ -1565,11 +1565,12 @@ async function salvarUsuariosLocal(){
 
 function viewUsuarios(){
   const us = S.usuarios.usuarios;
+  let editando = null;   // login original do usuário em edição
   $('#main').innerHTML = bannerPend() + `
   <div class="card">
     <h3>Usuários com acesso</h3>
     <table class="tbl"><thead><tr><th>Login</th><th>Nome</th><th>Perfil</th><th></th></tr></thead><tbody>
-    ${us.map(u=>`<tr><td><b>${esc(u.login)}</b></td><td>${esc(u.nome||'')}</td><td>${u.perfil==='admin'?'Administrador':'Consulta'}</td>
+    ${us.map(u=>`<tr><td><b>${esc(u.login)}</b>${u.login===S.user.login?' <span class="hint">(você)</span>':''}</td><td>${esc(u.nome||'')}</td><td>${u.perfil==='admin'?'Administrador':'Consulta'}</td>
       <td style="text-align:right"><button class="btn sec small" data-ed="${esc(u.login)}">Alterar</button> ${u.login!==S.user.login?`<button class="btn danger small" data-rm="${esc(u.login)}">Remover</button>`:''}</td></tr>`).join('')}
     </tbody></table>
     <p class="hint">Administrador: consulta, inclui, edita e exclui normas e gerencia usuários. Consulta: só pesquisa e lê.</p>
@@ -1577,23 +1578,30 @@ function viewUsuarios(){
   <div class="card">
     <h3 id="u-tit">Novo usuário</h3>
     <div class="form-grid">
-      <div><label for="u-login">Login</label><input type="text" id="u-login" autocapitalize="none" placeholder="ex.: maria"></div>
+      <div><label for="u-login">Login</label><input type="text" id="u-login" autocapitalize="none" autocomplete="off" placeholder="ex.: maria.silva"></div>
       <div><label for="u-nome">Nome</label><input type="text" id="u-nome" placeholder="ex.: Maria Silva"></div>
       <div><label for="u-perfil">Perfil</label><select id="u-perfil"><option value="consulta">Consulta</option><option value="admin">Administrador</option></select></div>
       <div></div>
-      <div><label for="u-s1">Senha</label><input type="password" id="u-s1" autocomplete="new-password"></div>
+      <div><label for="u-s1" id="u-s1-lbl">Senha</label><input type="password" id="u-s1" autocomplete="new-password"></div>
       <div><label for="u-s2">Repita a senha</label><input type="password" id="u-s2" autocomplete="new-password"></div>
     </div>
-    <div class="hint">Mínimo de 8 caracteres. Para alterar um usuário existente, clique em "Alterar" e digite a nova senha.</div>
+    <div class="hint" id="u-hint">Mínimo de 8 caracteres.</div>
     <div class="msg" id="u-msg"></div>
     <div class="row" style="margin-top:12px"><button class="btn" id="u-save">Salvar usuário</button><button class="btn sec" id="u-new" type="button">Limpar</button></div>
   </div>`;
-  const limpar = () => { $('#u-tit').textContent='Novo usuário'; ['#u-login','#u-nome','#u-s1','#u-s2'].forEach(s=>$(s).value=''); $('#u-perfil').value='consulta'; $('#u-login').disabled=false; };
+  const limpar = () => {
+    editando = null; $('#u-tit').textContent='Novo usuário'; ['#u-login','#u-nome','#u-s1','#u-s2'].forEach(s=>$(s).value='');
+    $('#u-perfil').value='consulta'; $('#u-s1-lbl').textContent='Senha'; $('#u-hint').textContent='Mínimo de 8 caracteres.'; $('#u-msg').textContent='';
+  };
   $('#u-new').onclick = limpar;
   document.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => {
     const u = us.find(x=>x.login===b.dataset.ed);
-    $('#u-tit').textContent = 'Alterar ' + u.login; $('#u-login').value = u.login; $('#u-login').disabled = true;
-    $('#u-nome').value = u.nome||''; $('#u-perfil').value = u.perfil; $('#u-s1').focus();
+    editando = u.login;
+    $('#u-tit').textContent = 'Alterar ' + u.login; $('#u-login').value = u.login;
+    $('#u-nome').value = u.nome||''; $('#u-perfil').value = u.perfil; $('#u-s1').value=''; $('#u-s2').value='';
+    $('#u-s1-lbl').textContent = 'Nova senha (opcional)';
+    $('#u-hint').textContent = 'Você pode mudar o login, o nome e o perfil. Deixe a senha em branco para manter a atual.';
+    $('#u-msg').textContent=''; $('#u-login').focus(); $('#u-login').select();
   });
   document.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => {
     if (!confirm(`Remover o usuário ${b.dataset.rm}?`)) return;
@@ -1604,20 +1612,32 @@ function viewUsuarios(){
     const m = $('#u-msg'); m.className='msg err';
     const login = $('#u-login').value.trim().toLowerCase(), nome = $('#u-nome').value.trim(), perfil = $('#u-perfil').value;
     const s1 = $('#u-s1').value, s2 = $('#u-s2').value;
-    if (!/^[a-z0-9._-]{3,30}$/.test(login)) return m.textContent = 'Login: de 3 a 30 caracteres, só letras sem acento, números, ponto, hífen ou sublinhado.';
-    const existe = us.find(x=>x.login===login);
-    if (existe && !$('#u-login').disabled) return m.textContent='Esse login já existe. Para mudar a senha dele, clique em "Alterar" na lista.';
-    if (s1.length < 8) return m.textContent = 'A senha precisa ter pelo menos 8 caracteres.';
-    if (s1 !== s2) return m.textContent = 'As senhas não conferem.';
-    const outrosAdmins = us.filter(x=>x.perfil==='admin' && x.login!==login).length;
+    if (!/^[a-z0-9._@-]{3,40}$/.test(login)) return m.textContent = 'Login: de 3 a 40 caracteres, só letras sem acento, números, ponto, hífen, sublinhado ou @.';
+    const antigo = editando ? us.find(x=>x.login===editando) : null;
+    if (us.some(x=>x.login===login && x.login!==editando)) return m.textContent = 'Já existe um usuário com esse login. Escolha outro.';
+    if (!antigo || s1 || s2){
+      if (s1.length < 8) return m.textContent = 'A senha precisa ter pelo menos 8 caracteres.';
+      if (s1 !== s2) return m.textContent = 'As senhas não conferem.';
+    }
+    const outrosAdmins = us.filter(x=>x.perfil==='admin' && x.login!==editando).length;
     if (perfil !== 'admin' && outrosAdmins === 0) return m.textContent = 'Precisa existir pelo menos um administrador.';
-    m.className='msg'; m.textContent='Gerando chave…';
-    const novo = await wrapFor(login, nome, perfil, s1);
-    S.usuarios = {...S.usuarios, usuarios: existe ? us.map(x=>x.login===login?novo:x) : [...us, novo]};
+    m.className='msg'; m.textContent='Salvando…';
+    let novo;
+    if (antigo && !s1) novo = { ...antigo, login, nome, perfil };   // a chave não depende do login: a senha continua a mesma
+    else novo = await wrapFor(login, nome, perfil, s1);
+    S.usuarios = {...S.usuarios, usuarios: antigo ? us.map(x=>x.login===editando?novo:x) : [...us, novo]};
     await salvarUsuariosLocal();
-    if (login === S.user.login) S.user = novo;
+    const euMesmo = antigo && editando === S.user.login;
+    if (euMesmo){
+      S.user = novo;
+      try{ const ss = JSON.parse(sessionStorage.getItem('sess')||'null'); if (ss){ ss.login = login; sessionStorage.setItem('sess', JSON.stringify(ss)); } }catch(_){}
+      $('#user-chip').textContent = (novo.nome || novo.login) + (novo.perfil==='admin' && norm(novo.nome) !== 'administrador' ? ' · administrador' : '');
+    }
     viewUsuarios(); renderTabs('#/usuarios');
-    const m2 = $('#u-msg'); m2.className='msg ok'; m2.textContent = `Usuário ${login} ${existe?'alterado':'criado'}. Para valer, publique o arquivo usuarios.json (aba Publicar alterações).`;
+    const trocouLogin = antigo && login !== editando;
+    const m2 = $('#u-msg'); m2.className='msg ok';
+    m2.textContent = `Usuário ${login} ${antigo?'alterado':'criado'}.` + (trocouLogin ? ` O login "${editando}" deixou de existir${euMesmo?': nas próximas entradas, use "'+login+'"':''}.` : '')
+      + ' Para valer, publique o arquivo usuarios.json (aba Publicar alterações).';
   };
 }
 
