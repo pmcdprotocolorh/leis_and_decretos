@@ -4,118 +4,131 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Consulta de Leis e Decretos – Cacimba de Dentro/PB</title>
+<title>Legislação Municipal – Cacimba de Dentro/PB</title>
 <style>
 :root{
-  --bg:#f4f5f7; --card:#fff; --ink:#1c2430; --muted:#5d6878; --line:#dde1e7;
-  --acc:#1f4e79; --acc2:#163a5a; --acc-soft:#e7eef6;
-  --ord:#1f4e79; --comp:#7a3e9d; --dec:#2e7d4f;
-  --warn-bg:#fff6e0; --warn:#8a5a00; --err:#b3261e; --ok:#2e7d4f;
-  --mark:#ffe58a;
+  --bg:#f3f4f6; --card:#fff; --ink:#1d2430; --muted:#5b6574; --line:#d9dde3; --line2:#e8ebef;
+  --acc:#1b365d; --acc2:#11264a; --acc-soft:#eef2f8; --gold:#a9893f;
+  --ord:#1b365d; --comp:#7b2d3b; --dec:#2f5d3a;
+  --warn-bg:#fbf6e9; --warn:#7a5a12; --err:#a3261c; --ok:#2f5d3a;
+  --mark:#fde68a; --serif:Georgia,"Times New Roman",Times,serif;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--acc)}
 .hidden{display:none!important}
 
 /* login */
-#login-view{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-.login-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px 26px;width:100%;max-width:360px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
-.login-box h1{font-size:19px;margin:0 0 4px}
-.login-box p{margin:0 0 18px;color:var(--muted);font-size:14px}
-label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:0 0 4px}
-input[type=text],input[type=password],input[type=number],input[type=date],select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:#fff}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--acc-soft);border-color:var(--acc)}
-.field{margin-bottom:12px}
-.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--acc);background:var(--acc);color:#fff;padding:8px 14px;border-radius:7px;cursor:pointer;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
-.btn:hover{background:var(--acc2)}
-.btn.sec{background:#fff;color:var(--acc)}
-.btn.sec:hover{background:var(--acc-soft)}
-.btn.danger{background:#fff;color:var(--err);border-color:#e5b4b0}
-.btn.danger:hover{background:#fdf0ef}
-.btn.small{padding:5px 10px;font-size:13px}
+#login-view{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg)}
+.login-box{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:4px;padding:30px 28px 26px;width:100%;max-width:380px}
+.login-box .inst{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.login-box h1{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--acc);margin:0 0 4px}
+.login-box p{margin:0 0 22px;color:var(--muted);font-size:14px}
+label{display:block;font-size:13px;font-weight:600;color:#3d4654;margin:0 0 4px}
+input[type=text],input[type=password],input[type=number],input[type=date],select,textarea{width:100%;padding:8px 10px;border:1px solid #c9ced6;border-radius:3px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #c9d6ea;outline-offset:0;border-color:var(--acc)}
+.field{margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--acc);background:var(--acc);color:#fff;padding:7px 14px;border-radius:3px;cursor:pointer;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--acc2);border-color:var(--acc2)}
+.btn.sec{background:#fff;color:var(--acc);border-color:#b9c2cf}
+.btn.sec:hover{background:var(--acc-soft);border-color:var(--acc)}
+.btn.danger{background:#fff;color:var(--err);border-color:#dcb5b1}
+.btn.danger:hover{background:#fbf1f0}
+.btn.small{padding:4px 10px;font-size:13px}
 .btn:disabled{opacity:.5;cursor:default}
 .msg{font-size:14px;margin-top:10px}
 .msg.err{color:var(--err)} .msg.ok{color:var(--ok)}
 
-/* app */
-header.top{background:var(--acc);color:#fff}
-.top-in{max-width:1080px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.top-in h1{font-size:17px;margin:0;flex:1;min-width:220px}
-.top-in h1 small{display:block;font-weight:400;opacity:.8;font-size:12.5px}
-.user-chip{font-size:13px;opacity:.9}
-.top-in .btn{background:transparent;border-color:rgba(255,255,255,.5)}
-.top-in .btn:hover{background:rgba(255,255,255,.12)}
-nav.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.tabs-in{max-width:1080px;margin:0 auto;padding:0 12px;display:flex;gap:2px;overflow-x:auto}
-.tabs-in a{padding:12px 14px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;border-bottom:3px solid transparent;white-space:nowrap}
-.tabs-in a.on{color:var(--acc);border-bottom-color:var(--acc)}
-.tabs-in a .cnt{font-weight:500;font-size:12px;background:var(--bg);border-radius:10px;padding:1px 7px;margin-left:4px}
-.tabs-in a .pend{background:#f3c94a;color:#4a3500}
-main{max-width:1080px;margin:0 auto;padding:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
-.banner{background:var(--warn-bg);border:1px solid #f0d58c;color:var(--warn);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.banner b{color:#5c3c00}
+/* cabeçalho */
+.faixa{background:var(--acc2);color:#d8dfeb;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.faixa-in{max-width:1100px;margin:0 auto;padding:6px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){.faixa-in>span:first-child{display:none}.faixa-in{justify-content:flex-end}}
+.faixa-in button{background:none;border:0;color:#fff;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px}
+header.top{background:#fff;border-bottom:3px solid var(--gold)}
+.top-in{max-width:1100px;margin:0 auto;padding:16px 20px 14px}
+.top-in h1{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--acc);margin:0;line-height:1.15}
+.top-in .sub{color:var(--muted);font-size:14px;margin-top:2px}
+nav.tabs{background:var(--acc);position:sticky;top:0;z-index:5}
+.tabs-in{max-width:1100px;margin:0 auto;padding:0 12px;display:flex;overflow-x:auto}
+.tabs-in a{padding:11px 14px;text-decoration:none;color:#dfe6f1;font-weight:500;font-size:14px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs-in a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.tabs-in a.on{color:#fff;border-bottom-color:var(--gold);font-weight:600}
+.tabs-in .sep{margin-left:auto}
+.tabs-in a .cnt{font-size:12px;opacity:.75;margin-left:3px}
+.tabs-in a .pend{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-left:6px;vertical-align:middle;opacity:1}
+main{max-width:1100px;margin:0 auto;padding:22px 20px 30px}
+footer.rodape{max-width:1100px;margin:0 auto;padding:14px 20px 28px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px 20px;margin-bottom:16px}
+.banner{background:var(--warn-bg);border:1px solid #eadbb0;border-left:4px solid var(--gold);color:var(--warn);border-radius:3px;padding:9px 14px;margin-bottom:16px;font-size:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.banner span{flex:1}
+.banner b{color:#5a4209}
 
-/* search */
-.search-grid{display:grid;grid-template-columns:1fr 130px 120px 170px;gap:10px;align-items:end}
+/* pesquisa */
+.search-grid{display:grid;grid-template-columns:1fr 130px 120px 180px;gap:12px;align-items:end}
 .search-grid.dec{grid-template-columns:1fr 130px 120px}
 @media(max-width:760px){.search-grid,.search-grid.dec{grid-template-columns:1fr 1fr}.search-grid .f-text{grid-column:1/-1}}
 .search-actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap}
 .hint{font-size:12.5px;color:var(--muted)}
-.res-head{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 10px;color:var(--muted);font-size:14px;gap:10px;flex-wrap:wrap}
-.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
-.item:hover{border-color:var(--acc)}
-.item-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
-.item-title{font-weight:700;font-size:15.5px}
-.item-date{color:var(--muted);font-size:13px}
-.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:10px;color:#fff;letter-spacing:.2px}
-.b-ordinaria{background:var(--ord)} .b-complementar{background:var(--comp)} .b-decreto{background:var(--dec)}
-.b-scan{background:#fff;color:var(--warn);border:1px solid #e8c766}
-.b-new{background:#f3c94a;color:#4a3500}
-.item-ementa{margin-top:5px}
-.item-snip{margin-top:6px;font-size:13.5px;color:var(--muted);border-left:3px solid var(--line);padding-left:9px}
-mark{background:var(--mark);padding:0 1px;border-radius:2px;color:inherit}
-.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.res-head{display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px;color:var(--muted);font-size:13.5px;gap:10px;flex-wrap:wrap}
+#res .lista{background:var(--card);border:1px solid var(--line);border-radius:4px}
+.item{padding:14px 18px;border-bottom:1px solid var(--line2);cursor:pointer}
+.item:last-child{border-bottom:0}
+.item:hover,.item:focus{background:#f7f9fc;outline:none}
+.item-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.item-title{font-family:var(--serif);font-weight:700;font-size:16.5px;color:var(--acc)}
+.item-date{color:var(--muted);font-size:13px;margin-left:auto;white-space:nowrap}
+.badge{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border:1px solid currentColor;border-radius:2px;letter-spacing:.06em;text-transform:uppercase;line-height:1.5;background:#fff}
+.b-ordinaria{color:var(--ord)} .b-complementar{color:var(--comp)} .b-decreto{color:var(--dec)}
+.b-scan{color:var(--warn)} .b-new{color:#8a5a00;background:#fbf6e9} .b-nova{color:var(--dec)}
+.item-ementa{margin-top:4px;font-size:14.5px;color:#2b3340}
+.item-snip{margin-top:6px;font-size:13.5px;color:var(--muted);border-left:2px solid var(--line);padding-left:10px}
+mark{background:var(--mark);padding:0 1px;border-radius:1px;color:inherit}
+.empty{text-align:center;color:var(--muted);padding:36px 10px}
+.mais{text-align:center;padding:14px}
 
-/* detail */
-.det-head{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-.det-head h2{margin:0 0 4px;font-size:20px}
-.det-meta{color:var(--muted);font-size:14px}
+/* norma */
+.det-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
 .det-actions{display:flex;gap:6px;flex-wrap:wrap}
-.det-ementa{background:var(--acc-soft);border-radius:8px;padding:10px 14px;margin:14px 0;font-weight:600}
-.det-obs{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:9px 14px;margin:0 0 14px;font-size:14px}
-.det-text{white-space:pre-wrap;font-family:Georgia,"Times New Roman",serif;font-size:15.5px;line-height:1.6;word-wrap:break-word}
-.matchnav{position:sticky;top:46px;z-index:4;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;display:flex;gap:8px;align-items:center;font-size:13.5px;margin-bottom:10px}
-mark.cur{background:#ffb14a}
+.doc{max-width:880px;margin:0 auto;padding:40px 56px 48px}
+@media(max-width:760px){.doc{padding:22px 18px}}
+.doc-head{text-align:center;margin-bottom:26px}
+.doc-head h2{font-family:var(--serif);font-size:21px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 4px;color:var(--ink)}
+.det-meta{color:var(--muted);font-size:14px}
+.det-meta .badge{margin-right:6px}
+.det-ementa{font-family:var(--serif);margin:0 0 30px 42%;font-size:15px;line-height:1.55;font-weight:700}
+@media(max-width:760px){.det-ementa{margin-left:0}}
+.det-obs{background:var(--warn-bg);border-left:3px solid var(--gold);color:var(--warn);padding:8px 14px;margin:0 0 20px;font-size:13.5px}
+.det-text{white-space:pre-wrap;font-family:var(--serif);font-size:16px;line-height:1.7;word-wrap:break-word}
+.matchnav{position:sticky;top:44px;z-index:4;background:#fff;border:1px solid var(--line);border-radius:3px;padding:6px 10px;display:flex;gap:8px;align-items:center;font-size:13.5px;margin-bottom:14px}
+mark.cur{background:#f8b75a}
 
-/* forms */
-.form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+/* formulários */
+.form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .form-grid .span2{grid-column:span 2}.form-grid .span4{grid-column:1/-1}
 @media(max-width:760px){.form-grid{grid-template-columns:1fr 1fr}.form-grid .span4,.form-grid .span2{grid-column:1/-1}}
-textarea{min-height:260px;resize:vertical;font-family:Georgia,serif}
+textarea{min-height:260px;resize:vertical;font-family:var(--serif)}
 textarea.short{min-height:70px;font-family:inherit}
-h3{margin:0 0 12px;font-size:16px}
+h3{margin:0 0 14px;font-size:17px;font-family:var(--serif);color:var(--acc)}
 table.tbl{width:100%;border-collapse:collapse;font-size:14px}
-table.tbl th,table.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-table.tbl th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.3px}
+table.tbl th,table.tbl td{padding:8px 6px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top}
+table.tbl th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;border-bottom-color:var(--line)}
 .steps{margin:6px 0 0;padding-left:20px}
-.steps li{margin-bottom:5px}
+.steps li{margin-bottom:6px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.drop{border:2px dashed var(--line);border-radius:9px;padding:14px;text-align:center;color:var(--muted);font-size:14px}
+.drop{border:1px dashed #b9c2cf;border-radius:3px;padding:16px;text-align:center;color:var(--muted);font-size:14px;background:#fafbfc}
 .drop.over{border-color:var(--acc);background:var(--acc-soft)}
-.prog{height:10px;background:var(--bg);border-radius:6px;overflow:hidden;margin:10px 0 6px}
+.prog{height:8px;background:var(--line2);border-radius:2px;overflow:hidden;margin:12px 0 6px}
 .prog-bar{height:100%;width:0;background:var(--acc);transition:width .3s}
-.imp-tbl td{vertical-align:top} .imp-tbl input,.imp-tbl select{padding:6px 7px}
+.imp-tbl td{vertical-align:top} .imp-tbl input,.imp-tbl select{padding:5px 7px}
 .imp-tbl tr.off td{opacity:.55} .imp-tbl tr.imp-txt td{background:var(--bg)}
 .imp-tbl tr.imp-txt textarea{min-height:320px}
 .cor-ov{position:fixed;inset:0;background:rgba(20,28,40,.55);z-index:50;display:flex;align-items:stretch;justify-content:center;padding:18px}
-.cor-box{position:relative;background:#fff;border-radius:12px;width:100%;max-width:1100px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.cor-box{position:relative;background:#fff;border-radius:4px;width:100%;max-width:1100px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.25)}
 .cor-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
 .cor-tabs{display:flex;gap:4px;padding:0 12px;border-bottom:1px solid var(--line)}
 .cor-tabs a{padding:9px 12px;text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;border-bottom:3px solid transparent}
-.cor-tabs a.on{color:var(--acc);border-bottom-color:var(--acc)}
+.cor-tabs a.on{color:var(--acc);border-bottom-color:var(--gold)}
 .cor-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:var(--bg)}
 .cor-st{font-size:14px}
 .cor-leg{padding:6px 16px;font-size:12.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
@@ -129,12 +142,12 @@ table.tbl th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:
 .sg-desc{border-bottom:2px dotted #98a2b3}
 .sg-ok{background:#d9f2e1;border-radius:3px;padding:0 1px}
 .cor-leg .sg,.cor-leg .sg-ok{cursor:default;font-family:inherit}
-.cor-pop{position:absolute;z-index:60;width:330px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:14px}
+.cor-pop{position:absolute;z-index:60;width:330px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:14px}
 .cor-pop code{background:var(--bg);padding:1px 5px;border-radius:4px}
 @media(max-width:760px){.cor-ov{padding:0}.cor-box{border-radius:0}}
 @media print{
-  header.top,nav.tabs,.det-actions,.banner,.matchnav,#back-link{display:none!important}
-  body{background:#fff} .card{border:none;padding:0} mark{background:none}
+  .faixa,header.top,nav.tabs,.det-bar,.banner,.matchnav,footer.rodape{display:none!important}
+  body{background:#fff} main{padding:0} .card,.doc{border:none;padding:0;max-width:none} mark{background:none}
 }
 </style>
 </head>
@@ -143,8 +156,9 @@ table.tbl th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:
 <!-- LOGIN -->
 <div id="login-view">
   <form class="login-box" id="login-form" autocomplete="on">
-    <h1>Consulta de Leis e Decretos</h1>
-    <p>Município de Cacimba de Dentro/PB</p>
+    <div class="inst">Município de Cacimba de Dentro – PB</div>
+    <h1>Legislação Municipal</h1>
+    <p>Acesso restrito a usuários cadastrados.</p>
     <div class="field"><label for="login">Usuário</label><input type="text" id="login" autocomplete="username" autocapitalize="none" required></div>
     <div class="field"><label for="senha">Senha</label><input type="password" id="senha" autocomplete="current-password" required></div>
     <button class="btn" id="login-btn" type="submit" style="width:100%;justify-content:center">Entrar</button>
@@ -154,13 +168,14 @@ table.tbl th{color:var(--muted);font-weight:600;font-size:12.5px;text-transform:
 
 <!-- APP -->
 <div id="app" class="hidden">
+  <div class="faixa"><div class="faixa-in"><span>Estado da Paraíba · Prefeitura Municipal de Cacimba de Dentro</span><span><span id="user-chip"></span> · <button id="logout" type="button">Sair</button></span></div></div>
   <header class="top"><div class="top-in">
-    <h1>Consulta de Leis e Decretos<small>Município de Cacimba de Dentro/PB</small></h1>
-    <span class="user-chip" id="user-chip"></span>
-    <button class="btn small" id="logout">Sair</button>
+    <h1>Legislação Municipal</h1>
+    <div class="sub">Leis ordinárias, leis complementares e decretos</div>
   </div></header>
   <nav class="tabs"><div class="tabs-in" id="tabs"></div></nav>
   <main id="main"></main>
+  <footer class="rodape" id="rodape"></footer>
 </div>
 
 <script>
@@ -336,19 +351,21 @@ function renderTabs(cur){
   const nL = S.dados.itens.filter(i=>i.kind==='lei').length, nD = S.dados.itens.filter(i=>i.kind==='decreto').length;
   const t = [['#/leis','Leis',nL],['#/decretos','Decretos',nD],['#/corretor','Corretor de texto',null]];
   if (isAdmin()){
-    t.push(['#/incluir','Incluir norma',null]);
+    t.push(['#/incluir','Incluir norma',null,'sep']);
     t.push(['#/importar','Importar PDF',null]);
     t.push(['#/usuarios','Usuários',null]);
-    t.push(['#/publicar','Publicar alterações', (S.pendente||S.usuariosAlterados) ? '!' : null]);
+    t.push(['#/publicar','Publicar', (S.pendente||S.usuariosAlterados) ? '!' : null]);
   }
-  $('#tabs').innerHTML = t.map(([h,l,c]) => `<a href="${h}" class="${cur===h?'on':''}">${l}${c!==null&&c!==undefined?` <span class="cnt ${c==='!'?'pend':''}">${c}</span>`:''}</a>`).join('');
+  $('#tabs').innerHTML = t.map(([h,l,c,x]) => `<a href="${h}" class="${cur===h?'on':''} ${x||''}">${l}${c==='!'?'<span class="pend" title="Alterações não publicadas"></span>':(c!==null&&c!==undefined?`<span class="cnt">(${c})</span>`:'')}</a>`).join('');
+  const at = S.dados.atualizado ? fmtQuando(S.dados.atualizado).slice(0,10) : '';
+  $('#rodape').textContent = `Prefeitura Municipal de Cacimba de Dentro – PB · ${nL} ${nL===1?'lei':'leis'} e ${nD} ${nD===1?'decreto':'decretos'} cadastrados` + (at ? ` · Base atualizada em ${at}` : '');
 }
 
 function bannerPend(){
   let h = '';
-  if (S.conflito) h += `<div class="banner">⚠️ <span>Há alterações feitas neste navegador sobre uma versão antiga dos dados. Alguém publicou uma versão mais nova depois disso.</span> ${isAdmin()?'<a class="btn small sec" href="#/publicar">Ver opções</a>':''}</div>`;
+  if (S.conflito) h += `<div class="banner"><span>As alterações deste navegador partem de uma versão anterior à publicada.</span> ${isAdmin()?'<a class="btn small sec" href="#/publicar">Ver opções</a>':''}</div>`;
   if (isAdmin() && (S.pendente || S.usuariosAlterados))
-    h += `<div class="banner">📤 <span><b>Alterações não publicadas.</b> Elas só aparecem neste navegador até você baixar os arquivos e substituí-los no GitHub.</span> <a class="btn small sec" href="#/publicar">Publicar</a></div>`;
+    h += `<div class="banner"><span><b>Alterações não publicadas.</b> Visíveis apenas neste navegador até a publicação dos arquivos no GitHub.</span> <a class="btn small sec" href="#/publicar">Publicar</a></div>`;
   return h;
 }
 
@@ -438,15 +455,15 @@ function viewBusca(kind){
       <div><label for="f-ano">Ano</label><select id="f-ano"><option value="">Todos</option>${anos.map(a=>`<option ${String(a)===String(b.ano)?'selected':''}>${a}</option>`).join('')}</select></div>
       ${kind==='lei'?`<div><label for="f-tipo">Tipo</label><select id="f-tipo">
         <option value="">Todas</option>
-        <option value="ordinaria" ${b.tipo==='ordinaria'?'selected':''}>Só ordinárias</option>
-        <option value="complementar" ${b.tipo==='complementar'?'selected':''}>Só complementares</option></select></div>`:''}
+        <option value="ordinaria" ${b.tipo==='ordinaria'?'selected':''}>Ordinárias</option>
+        <option value="complementar" ${b.tipo==='complementar'?'selected':''}>Complementares</option></select></div>`:''}
     </div>
     <div class="search-actions">
-      <span class="hint">A busca ignora acentos e maiúsculas. Várias palavras: aparecem todas. Use aspas para a expressão exata.</span>
+      <span class="hint">A pesquisa não diferencia acentos nem maiúsculas. Para expressão exata, use aspas.</span>
       <button class="btn sec small" id="f-clear">Limpar</button>
     </div>
   </div>
-  <div class="res-head"><span id="res-count"></span>${isAdmin()?`<a class="btn small" href="#/incluir/${kind}">+ Incluir ${kind==='lei'?'lei':'decreto'}</a>`:''}</div>
+  <div class="res-head"><span id="res-count"></span>${isAdmin()?`<a class="btn sec small" href="#/incluir/${kind}">Incluir ${kind==='lei'?'lei':'decreto'}</a>`:''}</div>
   <div id="res"></div>`;
 
   const run = () => {
@@ -455,21 +472,20 @@ function viewBusca(kind){
     const filtros = b.q || b.num || b.ano || (kind==='lei' && b.tipo);
     $('#res-count').textContent = total === 0 ? '' : (filtros ? `${kind==='lei'?(lst.length===1?'Encontrada':'Encontradas'):(lst.length===1?'Encontrado':'Encontrados')} ${lst.length} de ${total} ${kind==='lei'?(total===1?'lei':'leis'):(total===1?'decreto':'decretos')}` : `${total} ${kind==='lei'?(total===1?'lei cadastrada':'leis cadastradas'):(total===1?'decreto cadastrado':'decretos cadastrados')}`);
     if (total === 0){
-      $('#res').innerHTML = `<div class="card empty">Nenhum decreto cadastrado ainda.${isAdmin()?`<br><br><a class="btn" href="#/incluir/decreto">Incluir o primeiro decreto</a>`:''}</div>`; return;
+      $('#res').innerHTML = `<div class="card empty">Nenhum decreto cadastrado.${isAdmin()?`<br><br><a class="btn" href="#/incluir/decreto">Incluir decreto</a>`:''}</div>`; return;
     }
-    if (!lst.length){ $('#res').innerHTML = `<div class="card empty">Nenhum resultado. Tente outras palavras ou tire algum filtro.</div>`; return; }
-    $('#res').innerHTML = lst.slice(0, lim).map(it => `
+    if (!lst.length){ $('#res').innerHTML = `<div class="card empty">Nenhuma norma corresponde aos critérios informados.</div>`; return; }
+    $('#res').innerHTML = '<div class="lista">' + lst.slice(0, lim).map(it => `
       <div class="item" data-id="${esc(it.id)}" tabindex="0">
         <div class="item-top">
           <span class="item-title">${esc(titulo(it))}</span>
-          <span class="badge b-${especieDe(it)}">${ESPECIE[especieDe(it)]}</span>
           ${it.fonte==='digitalizada'?'<span class="badge b-scan">digitalizada</span>':''}
           ${it._novo?'<span class="badge b-new">não publicada</span>':''}
           <span class="item-date">${fmtData(it.data)}</span>
         </div>
         <div class="item-ementa">${destacar(it.ementa || '(sem ementa)', termos)}</div>
         ${termos.length ? (s => s ? `<div class="item-snip">${s}</div>` : '')(trecho(it, termos)) : ''}
-      </div>`).join('') + (lst.length > lim ? `<div style="text-align:center"><button class="btn sec" id="mais">Mostrar mais (${lst.length - lim} restantes)</button></div>` : '');
+      </div>`).join('') + (lst.length > lim ? `<div class="mais"><button class="btn sec" id="mais">Mostrar mais ${Math.min(40, lst.length - lim)} de ${lst.length - lim} restantes</button></div>` : '') + '</div>';
     const mais = $('#mais'); if (mais) mais.onclick = () => { S.limite[kind] += 40; run(); };
   };
   let tmr;
@@ -496,34 +512,46 @@ async function abrirAnexo(it){
   }catch(e){ alert('Não foi possível abrir o original: ' + e.message + (S.anexosPend[it.anexo]?'':'\nSe a norma foi incluída agora, publique o arquivo do anexo no GitHub.')); }
 }
 
+/* texto para exibição: tira do início o cabeçalho e a ementa, que já aparecem no topo */
+function corpoTexto(it){
+  let t = String(it.texto || '');
+  const m = t.match(/^\s*(LEI|DECRETO)\b[^\n]*\bN\s*[°º.o]*\s*\.?\s*0*\d+\s*\/\s*\d{4}[^\n]*\n/i);
+  if (m) t = t.slice(m[0].length);
+  if (it.ementa){
+    const alvo = norm(it.ementa).replace(/[^a-z0-9]/g, '');
+    const m2 = t.match(/^\s*([^\n]+(?:\n(?!\s*\n)[^\n]+)*)/);
+    if (m2 && alvo && norm(m2[1]).replace(/[^a-z0-9]/g, '') === alvo) t = t.slice(m2[0].length);
+  }
+  return t.replace(/^\s*\n/, '').replace(/^\n+/, '');
+}
+
 function viewNorma(id){
   const it = S.dados.itens.find(i=>i.id===id);
   if (!it){ $('#main').innerHTML = `<div class="card empty">Norma não encontrada.<br><br><a href="#/leis">Voltar</a></div>`; return; }
   const kind = it.kind, termos = parseTermos(S.busca[kind].q);
   const back = kind==='decreto' ? '#/decretos' : '#/leis';
   $('#main').innerHTML = bannerPend() + `
-  <p style="margin:0 0 10px"><a id="back-link" href="${back}">← Voltar aos resultados</a></p>
-  <div class="card">
-    <div class="det-head">
-      <div>
-        <h2>${esc(titulo(it))}</h2>
-        <div class="det-meta"><span class="badge b-${especieDe(it)}">${ESPECIE[especieDe(it)]}</span>
-          ${it.data ? ' &nbsp;' + esc(fmtDataExt(it.data)) : ''}${it.fonte==='digitalizada'?' &nbsp;<span class="badge b-scan">digitalizada</span>':''}</div>
-      </div>
-      <div class="det-actions">
-        ${it.anexo?`<button class="btn sec small" id="b-orig">📄 Ver original (PDF)</button>`:''}
-        <button class="btn sec small" id="b-copy">Copiar texto</button>
-        <button class="btn sec small" onclick="window.print()">Imprimir</button>
-        ${isAdmin()?`<button class="btn sec small" id="b-cor">✎ Corrigir texto</button><a class="btn sec small" href="#/editar/${encodeURIComponent(it.id)}">Editar</a><button class="btn danger small" id="b-del">Excluir</button>`:''}
-      </div>
+  <div class="det-bar">
+    <a id="back-link" href="${back}">Voltar à pesquisa</a>
+    <div class="det-actions">
+      ${it.anexo?`<button class="btn sec small" id="b-orig">Original (PDF)</button>`:''}
+      <button class="btn sec small" id="b-copy">Copiar texto</button>
+      <button class="btn sec small" onclick="window.print()">Imprimir</button>
+      ${isAdmin()?`<button class="btn sec small" id="b-cor">Corrigir texto</button><a class="btn sec small" href="#/editar/${encodeURIComponent(it.id)}">Editar</a><button class="btn danger small" id="b-del">Excluir</button>`:''}
     </div>
+  </div>
+  <div class="card doc">
+    <div class="doc-head">
+      <h2>${esc(titulo(it))}</h2>
+      <div class="det-meta">${[especieDe(it)==='ordinaria' ? 'Lei Ordinária' : '', it.data ? fmtDataExt(it.data) : '', it.fonte==='digitalizada' && !it.obs ? 'texto digitalizado' : ''].filter(Boolean).map(esc).join(' · ')}</div>
+    </div>
+    ${it.obs?`<div class="det-obs"><b>Observação:</b> ${esc(it.obs)}</div>`:''}
     ${it.ementa?`<div class="det-ementa">${destacar(it.ementa, termos)}</div>`:''}
-    ${it.obs?`<div class="det-obs">⚠️ ${esc(it.obs)}</div>`:''}
     <div id="mnav"></div>
-    <div class="det-text" id="det-text">${destacar(it.texto, termos, 'hit')}</div>
+    <div class="det-text" id="det-text">${destacar(corpoTexto(it), termos, 'hit')}</div>
   </div>`;
   if (it.anexo) $('#b-orig').onclick = () => abrirAnexo(it);
-  $('#b-copy').onclick = async () => { try{ await navigator.clipboard.writeText(titulo(it) + '\n\n' + it.texto); $('#b-copy').textContent='Copiado ✓'; }catch(_){ alert('Não foi possível copiar.'); } };
+  $('#b-copy').onclick = async () => { try{ await navigator.clipboard.writeText(titulo(it) + '\n\n' + it.texto); $('#b-copy').textContent='Copiado'; }catch(_){ alert('Não foi possível copiar.'); } };
   if (isAdmin()) $('#b-cor').onclick = () => abrirCorretor({
     titulo: titulo(it), campos: [{ nome: 'Texto integral', texto: it.texto }, { nome: 'Ementa', texto: it.ementa }],
     rotuloSalvar: 'Salvar na lei', original: it.anexo ? () => abrirAnexo(it) : null,
@@ -544,7 +572,7 @@ function viewNorma(id){
   const hits = [...document.querySelectorAll('#det-text mark.hit')];
   if (hits.length){
     let cur = 0;
-    $('#mnav').innerHTML = `<div class="matchnav"><span id="mn-i"></span><button class="btn sec small" id="mn-p">↑ Anterior</button><button class="btn sec small" id="mn-n">↓ Próxima</button></div>`;
+    $('#mnav').innerHTML = `<div class="matchnav"><span id="mn-i"></span><button class="btn sec small" id="mn-p">Anterior</button><button class="btn sec small" id="mn-n">Próxima</button></div>`;
     const go = i => { hits[cur].classList.remove('cur'); cur = (i + hits.length) % hits.length; hits[cur].classList.add('cur'); hits[cur].scrollIntoView({block:'center'}); $('#mn-i').textContent = `Ocorrência ${cur+1} de ${hits.length} no texto`; };
     $('#mn-p').onclick = () => go(cur-1); $('#mn-n').onclick = () => go(cur+1);
     hits[0].classList.add('cur'); $('#mn-i').textContent = `Ocorrência 1 de ${hits.length} no texto`;
@@ -610,8 +638,8 @@ function viewForm(editId, kindHint){
   let removerAnexo = false;
   $('#main').innerHTML = bannerPend() + `
   <div class="card">
-    <h3>${it ? 'Editar ' + esc(titulo(it)) : 'Incluir nova norma'}</h3>
-    ${it ? '' : `<div class="drop" id="drop">Para preencher automaticamente, arraste aqui o arquivo <b>.docx</b> da norma ou <label style="display:inline;color:var(--acc);cursor:pointer;text-decoration:underline">escolha o arquivo<input type="file" id="docx" accept=".docx,.txt" class="hidden"></label>.<br><span class="hint">Arquivos .doc antigos não são lidos no navegador: abra no Word, copie o texto e cole no campo abaixo.<br>Tem um <b>PDF com várias leis</b>? Use <a href="#/importar">Importar PDF</a>.</span></div><div class="msg" id="docx-msg"></div><br>`}
+    <h3>${it ? 'Edição: ' + esc(titulo(it)) : 'Nova norma'}</h3>
+    ${it ? '' : `<div class="drop" id="drop">Arraste o arquivo <b>.docx</b> da norma ou <label style="display:inline;color:var(--acc);cursor:pointer;text-decoration:underline">selecione<input type="file" id="docx" accept=".docx,.txt" class="hidden"></label> para preencher os campos.<br><span class="hint">Arquivos .doc não são lidos pelo navegador: copie o texto no Word e cole em Texto integral. PDF com várias normas: <a href="#/importar">Importar PDF</a>.</span></div><div class="msg" id="docx-msg"></div><br>`}
     <div class="form-grid">
       <div><label for="e-esp">Espécie</label><select id="e-esp">
         <option value="ordinaria">Lei Ordinária</option><option value="complementar">Lei Complementar</option><option value="decreto">Decreto</option></select></div>
@@ -619,12 +647,12 @@ function viewForm(editId, kindHint){
       <div><label for="e-data">Data</label><input type="date" id="e-data" value="${it?esc(it.data||''):''}"></div>
       <div><label for="e-ano">Ano</label><input type="number" id="e-ano" min="1900" max="2100" value="${it?it.ano:''}"></div>
       <div class="span4"><label for="e-ementa">Ementa</label><textarea class="short" id="e-ementa">${it?esc(it.ementa):''}</textarea></div>
-      <div class="span4"><div class="row" style="justify-content:space-between;margin-bottom:4px"><label for="e-texto" style="margin:0">Texto integral</label><button class="btn sec small" type="button" id="e-cor">✎ Corrigir com o corretor</button></div><textarea id="e-texto">${it?esc(it.texto):''}</textarea></div>
+      <div class="span4"><div class="row" style="justify-content:space-between;margin-bottom:4px"><label for="e-texto" style="margin:0">Texto integral</label><button class="btn sec small" type="button" id="e-cor">Corrigir texto</button></div><textarea id="e-texto">${it?esc(it.texto):''}</textarea></div>
       <div class="span4"><label for="e-obs">Observação (opcional)</label><input type="text" id="e-obs" value="${it?esc(it.obs||''):''}" placeholder="Ex.: revogada pela Lei nº ..."></div>
       <div class="span4"><label>Original em PDF (opcional)</label>
         <div class="row">${it && it.anexo ? `<span id="anx-atual">Anexo atual: <a href="#" id="anx-ver">${esc(it.anexoNome||'original.pdf')}</a> <button class="btn danger small" id="anx-rm" type="button">Remover</button></span>` : ''}
         <input type="file" id="e-pdf" accept="application/pdf,.pdf"></div>
-        <div class="hint">O PDF fica cifrado, em um arquivo separado dentro da pasta <b>anexos</b>.</div></div>
+        <div class="hint">Armazenado cifrado na pasta <b>anexos</b>.</div></div>
     </div>
     <div class="msg" id="f-msg"></div>
     <div class="row" style="margin-top:14px"><button class="btn" id="e-save">${it?'Salvar alterações':'Incluir'}</button><a class="btn sec" href="${it?'#/ver/'+encodeURIComponent(it.id):(esp==='decreto'?'#/decretos':'#/leis')}">Cancelar</a></div>
@@ -886,10 +914,10 @@ const fmtPags = ps => { const s = ps.map(p=>p+1); const out = []; let a = s[0], 
 function viewImportar(){
   $('#main').innerHTML = bannerPend() + `
   <div class="card">
-    <h3>Importar PDF com várias leis ou decretos</h3>
-    <p style="margin-top:0">Escolha um PDF. O sistema lê cada página, encontra onde começa cada norma pelo cabeçalho (ex.: <i>LEI MUNICIPAL Nº 230/2026</i>, <i>LEI COMPLEMENTAR Nº 008/2022</i>, <i>DECRETO Nº 15/2026</i>) e mostra a lista para você conferir antes de importar.</p>
+    <h3>Importação de PDF</h3>
+    <p style="margin-top:0">Para PDF com uma ou mais leis ou decretos. Cada norma é identificada pelo cabeçalho (<i>LEI MUNICIPAL Nº 230/2026</i>, <i>LEI COMPLEMENTAR Nº 008/2022</i>, <i>DECRETO Nº 15/2026</i>) e a lista é apresentada para conferência antes da importação.</p>
     <div class="drop" id="imp-drop">Arraste o PDF aqui ou <label style="display:inline;color:var(--acc);cursor:pointer;text-decoration:underline">escolha o arquivo<input type="file" id="imp-file" accept="application/pdf,.pdf" class="hidden"></label></div>
-    <p class="hint">PDF com texto (exportado do Word) é lido em segundos. PDF escaneado passa por reconhecimento de imagem: leva de 5 a 15 segundos por página, e o texto pode ter pequenos erros. Mantenha esta aba aberta até terminar.</p>
+    <p class="hint">PDF com texto é lido em segundos. PDF escaneado passa por reconhecimento de imagem, de 5 a 15 segundos por página, e o texto pode conter erros de leitura. Mantenha esta aba aberta até o fim.</p>
     <div id="imp-prog" class="hidden"><div class="prog"><div class="prog-bar" id="imp-bar"></div></div><div class="row" style="justify-content:space-between"><span id="imp-st" class="hint"></span><button class="btn danger small" id="imp-cancel">Cancelar</button></div></div>
     <div class="msg" id="imp-msg"></div>
   </div>
@@ -943,7 +971,7 @@ async function processarPDF(file){
     IMP.normas = r.normas; IMP.orfas = r.orfas;
     marcarStatus();
     $('#imp-prog').classList.add('hidden');
-    if (!IMP.normas.length){ msg.className='msg err'; msg.textContent = `Li ${N} páginas, mas não encontrei nenhum cabeçalho de lei ou decreto (ex.: "LEI MUNICIPAL Nº 123/2024"). Se o PDF for uma única norma sem cabeçalho, use "Incluir norma" e cole o texto.`; return; }
+    if (!IMP.normas.length){ msg.className='msg err'; msg.textContent = `Nenhum cabeçalho de lei ou decreto encontrado nas ${N} páginas (ex.: "LEI MUNICIPAL Nº 123/2024"). Para uma norma sem cabeçalho, use Incluir norma.`; return; }
     renderRevisao();
   }catch(e){
     console.error(e); msg.className='msg err'; msg.textContent = 'Erro ao ler o PDF: ' + e.message;
@@ -957,16 +985,16 @@ function renderRevisao(){
   marcarStatus();
   const ns = IMP.normas, sel = ns.filter(n=>n.sel).length;
   const cont = s => ns.filter(n=>n.status===s).length;
-  const badge = n => n.status === 'nova' ? '<span class="badge b-decreto">nova</span>'
+  const badge = n => n.status === 'nova' ? '<span class="badge b-nova">nova</span>'
     : n.status === 'existe' ? '<span class="badge b-scan" title="Já existe uma norma com esta espécie, número e ano. Se marcar, a cadastrada será substituída.">já cadastrada</span>'
     : '<span class="badge b-scan" title="Esta norma aparece mais de uma vez neste PDF.">repetida no PDF</span>';
   $('#imp-rev').innerHTML = `
   <div class="card">
-    <div class="row" style="justify-content:space-between"><h3 style="margin:0">Encontrei ${ns.length} ${ns.length===1?'norma':'normas'} em ${IMP.paginas.length} páginas</h3>
+    <div class="row" style="justify-content:space-between"><h3 style="margin:0">${ns.length} ${ns.length===1?'norma identificada':'normas identificadas'} em ${IMP.paginas.length} páginas</h3>
       <span class="hint">${esc(IMP.file.name)}</span></div>
     <p class="hint">${cont('nova')} ${cont('nova')===1?'nova':'novas'}${cont('existe')?`, ${cont('existe')} já ${cont('existe')===1?'cadastrada (desmarcada)':'cadastradas (desmarcadas)'}`:''}${cont('repetida')?`, ${cont('repetida')} ${cont('repetida')===1?'repetida':'repetidas'} no PDF (${cont('repetida')===1?'desmarcada':'desmarcadas'})`:''}${IMP.paginas.some(p=>p.ocr)?'. Páginas digitalizadas foram lidas por reconhecimento de imagem: confira número, data e ementa':''}.
     Corrija o que precisar direto na tabela. Clique em <b>Texto</b> para ver e editar o texto completo.</p>
-    ${IMP.orfas.length?`<div class="det-obs">⚠️ ${IMP.orfas.length===1?'A página':'As páginas'} ${fmtPags(IMP.orfas)} ${IMP.orfas.length===1?'vem':'vêm'} antes do primeiro cabeçalho e não ${IMP.orfas.length===1?'foi incluída':'foram incluídas'} em nenhuma norma (ex.: capa, ofício ou o fim de uma lei anterior).</div>`:''}
+    ${IMP.orfas.length?`<div class="det-obs">${IMP.orfas.length===1?'A página':'As páginas'} ${fmtPags(IMP.orfas)} ${IMP.orfas.length===1?'vem':'vêm'} antes do primeiro cabeçalho e não ${IMP.orfas.length===1?'foi incluída':'foram incluídas'} em nenhuma norma (ex.: capa, ofício ou o fim de uma lei anterior).</div>`:''}
     <div style="overflow-x:auto"><table class="tbl imp-tbl"><thead><tr>
       <th><input type="checkbox" id="imp-all" ${sel===ns.length?'checked':''} title="Marcar todas"></th><th>Situação</th><th>Espécie</th><th>Nº</th><th>Ano</th><th>Data</th><th>Ementa</th><th>Págs.</th><th></th></tr></thead><tbody>
     ${ns.map((n,i)=>`<tr data-i="${i}" class="${n.sel?'':'off'}">
@@ -979,11 +1007,11 @@ function renderRevisao(){
       <td style="min-width:260px"><textarea class="short" data-k="ementa" rows="2" style="min-height:54px">${esc(n.ementa)}</textarea></td>
       <td style="white-space:nowrap">${fmtPags(n.paginas)}</td>
       <td style="white-space:nowrap"><button class="btn sec small" data-t="${i}" type="button">Texto</button> <button class="btn sec small" data-v="${i}" type="button" title="Abrir as páginas originais desta norma">PDF</button></td></tr>
-      <tr class="imp-txt hidden" id="imp-t-${i}"><td colspan="9"><div class="row" style="margin-bottom:6px"><button class="btn sec small" type="button" data-c="${i}">✎ Corrigir com o corretor</button><span class="hint">Corrige o texto e a ementa desta norma antes de importar.</span></div><textarea data-i="${i}" data-k="texto">${esc(n.texto)}</textarea></td></tr>`).join('')}
+      <tr class="imp-txt hidden" id="imp-t-${i}"><td colspan="9"><div class="row" style="margin-bottom:6px"><button class="btn sec small" type="button" data-c="${i}">Corrigir texto</button><span class="hint">Texto e ementa desta norma, antes da importação.</span></div><textarea data-i="${i}" data-k="texto">${esc(n.texto)}</textarea></td></tr>`).join('')}
     </tbody></table></div>
     <div class="msg" id="imp-msg2"></div>
     <div class="row" style="margin-top:14px"><button class="btn" id="imp-go">Importar ${sel} ${sel===1?'norma selecionada':'normas selecionadas'}</button><button class="btn sec" id="imp-novo" type="button">Escolher outro PDF</button></div>
-    <p class="hint">Cada norma importada recebe como anexo as suas páginas do PDF original (botão "Ver original"). Depois, publique na aba "Publicar alterações".</p>
+    <p class="hint">Cada norma recebe como anexo as próprias páginas do PDF original.</p>
   </div>`;
   const tb = $('#imp-rev');
   tb.oninput = e => {
@@ -1016,7 +1044,7 @@ function atualizarRevisao(){
     const n = IMP.normas[+tr.dataset.i]; if (!n || tr.classList.contains('imp-txt')) return;
     tr.classList.toggle('off', !n.sel);
     const td = tr.children[1];
-    td.innerHTML = (n.status === 'nova' ? '<span class="badge b-decreto">nova</span>' : n.status === 'existe' ? '<span class="badge b-scan">já cadastrada</span>' : '<span class="badge b-scan">repetida no PDF</span>') + (n.ocr ? '<br><span class="hint">digitalizada</span>' : '');
+    td.innerHTML = (n.status === 'nova' ? '<span class="badge b-nova">nova</span>' : n.status === 'existe' ? '<span class="badge b-scan">já cadastrada</span>' : '<span class="badge b-scan">repetida no PDF</span>') + (n.ocr ? '<br><span class="hint">digitalizada</span>' : '');
   });
   const sel = IMP.normas.filter(n=>n.sel).length;
   $('#imp-go').textContent = `Importar ${sel} ${sel===1?'norma selecionada':'normas selecionadas'}`;
@@ -1065,8 +1093,8 @@ async function importarSelecionadas(){
     const lista = sel.map(n => { const it = { kind: n.especie==='decreto'?'decreto':'lei', tipo: n.especie, numero: n.numero, ano: n.ano }; return `<li><a href="#/ver/${encodeURIComponent(makeId(it))}">${esc(titulo(it))}</a></li>`; }).join('');
     IMP.normas = []; IMP.file = null; IMP.bytes = null; IMP.paginas = [];
     renderTabs('#/importar');
-    $('#main').innerHTML = bannerPend() + `<div class="card"><h3>✓ ${sel.length} ${sel.length===1?'norma importada':'normas importadas'}</h3>
-      <p>Elas já aparecem na pesquisa deste navegador. Para valer para todos, vá em <a href="#/publicar">Publicar alterações</a>.</p>
+    $('#main').innerHTML = bannerPend() + `<div class="card"><h3>${sel.length} ${sel.length===1?'norma importada':'normas importadas'}</h3>
+      <p>Disponíveis na pesquisa deste navegador. Para os demais usuários, é preciso <a href="#/publicar">publicar</a>.</p>
       <ul style="columns:2">${lista}</ul>
       <div class="row"><a class="btn" href="#/publicar">Publicar alterações</a><a class="btn sec" href="#/importar">Importar outro PDF</a></div></div>`;
   }catch(e){
@@ -1396,16 +1424,16 @@ function abrirCorretor({ titulo: tit, campos, aoSalvar, rotuloSalvar, original, 
   let cur = 0, aberto = true;
   const ov = document.createElement('div'); ov.className = 'cor-ov';
   ov.innerHTML = `<div class="cor-box" role="dialog" aria-label="Corretor de texto">
-    <div class="cor-head"><div><b>Corretor de texto</b>${tit ? ` · <span>${esc(tit)}</span>` : ''}</div><button class="btn sec small" data-a="fechar" title="Fechar sem salvar">✕</button></div>
+    <div class="cor-head"><div><b>Corretor de texto</b>${tit ? ` · <span>${esc(tit)}</span>` : ''}</div><button class="btn sec small" data-a="fechar" title="Fechar sem salvar">Fechar</button></div>
     ${st.length > 1 ? `<div class="cor-tabs">${st.map((c,i) => `<a href="#" data-campo="${i}">${esc(c.nome)}</a>`).join('')}</div>` : ''}
     <div class="cor-bar">
       <span class="cor-st" id="cor-st">Carregando o dicionário…</span>
       <span class="row">
         <button class="btn small" data-a="altas">Aceitar as prováveis</button>
         <button class="btn sec small" data-a="todas">Aceitar todas</button>
-        <button class="btn sec small" data-a="desfazer">↶ Desfazer</button>
+        <button class="btn sec small" data-a="desfazer">Desfazer</button>
         <button class="btn sec small" data-a="livre">Editar livremente</button>
-        ${original ? '<button class="btn sec small" data-a="orig">📄 Ver original</button>' : ''}
+        ${original ? '<button class="btn sec small" data-a="orig">Original (PDF)</button>' : ''}
       </span>
     </div>
     <div class="cor-leg"><span class="sg sg-alta">provável</span> <span class="sg sg-media">possível</span> <span class="sg sg-desc">não reconhecida</span> <span class="sg-ok">corrigido</span> <span class="hint">Clique numa marcação para ver as opções.</span>
@@ -1540,17 +1568,17 @@ function viewCorretor(){
   $('#main').innerHTML = bannerPend() + `
   <div class="card">
     <h3>Corretor de texto</h3>
-    <p style="margin-top:0">Cole aqui um texto lido de documento escaneado. O corretor marca as palavras com provável erro de leitura e sugere a correção. Nada é alterado sem você aceitar.</p>
+    <p style="margin-top:0">Para textos obtidos de documentos escaneados. Palavras com provável erro de leitura são marcadas com sugestão de correção, e nada é alterado sem confirmação.</p>
     <textarea id="cr-txt" placeholder="Cole o texto aqui">${esc(S.corretorTexto || '')}</textarea>
     <div class="row" style="margin-top:12px"><button class="btn" id="cr-go">Corrigir texto</button><button class="btn sec" id="cr-copy">Copiar texto</button><button class="btn sec" id="cr-clear">Limpar</button><span class="msg" id="cr-msg"></span></div>
-    <p class="hint">Para corrigir uma lei já cadastrada, abra a lei e use o botão <b>Corrigir texto</b>${isAdmin() ? '' : ' (disponível para administradores)'}. O corretor usa um dicionário de português e o vocabulário das leis do município. Ele não adivinha palavras ilegíveis: nesses casos, confira no PDF original.</p>
+    <p class="hint">Para corrigir uma norma cadastrada, abra-a e use <b>Corrigir texto</b>${isAdmin() ? '' : ' (administradores)'}. Trechos ilegíveis não são reconstituídos: confira no PDF original.</p>
   </div>`;
   const ta = $('#cr-txt');
   ta.oninput = () => { S.corretorTexto = ta.value; };
   $('#cr-go').onclick = () => {
     if (!ta.value.trim()){ $('#cr-msg').textContent = 'Cole um texto primeiro.'; return; }
     abrirCorretor({ campos: [{ nome: 'Texto', texto: ta.value }], rotuloSalvar: 'Usar texto corrigido',
-      aoSalvar: async ([t]) => { ta.value = t; S.corretorTexto = t; $('#cr-msg').className = 'msg ok'; $('#cr-msg').textContent = 'Texto corrigido. Use "Copiar texto" para levar para outro lugar.'; } });
+      aoSalvar: async ([t]) => { ta.value = t; S.corretorTexto = t; $('#cr-msg').className = 'msg ok'; $('#cr-msg').textContent = 'Texto corrigido.'; } });
   };
   $('#cr-copy').onclick = async () => { try{ await navigator.clipboard.writeText(ta.value); $('#cr-msg').className = 'msg ok'; $('#cr-msg').textContent = 'Copiado.'; }catch(_){ ta.select(); document.execCommand('copy'); } };
   $('#cr-clear').onclick = () => { ta.value = ''; S.corretorTexto = ''; };
@@ -1568,7 +1596,7 @@ function viewUsuarios(){
   let editando = null;   // login original do usuário em edição
   $('#main').innerHTML = bannerPend() + `
   <div class="card">
-    <h3>Usuários com acesso</h3>
+    <h3>Usuários</h3>
     <table class="tbl"><thead><tr><th>Login</th><th>Nome</th><th>Perfil</th><th></th></tr></thead><tbody>
     ${us.map(u=>`<tr><td><b>${esc(u.login)}</b>${u.login===S.user.login?' <span class="hint">(você)</span>':''}</td><td>${esc(u.nome||'')}</td><td>${u.perfil==='admin'?'Administrador':'Consulta'}</td>
       <td style="text-align:right"><button class="btn sec small" data-ed="${esc(u.login)}">Alterar</button> ${u.login!==S.user.login?`<button class="btn danger small" data-rm="${esc(u.login)}">Remover</button>`:''}</td></tr>`).join('')}
@@ -1651,11 +1679,11 @@ function baixar(nome, bytes, tipo){
 function viewPublicar(){
   const hist = (S.dados.historico||[]).slice(-15).reverse();
   const anx = Object.keys(S.anexosPend).filter(p => S.dados.itens.some(i=>i.anexo===p));
-  $('#main').innerHTML = (S.conflito ? `<div class="banner">⚠️ <span>As alterações deste navegador foram feitas sobre uma versão antiga. Outra pessoa publicou uma versão mais nova. Para não apagar o que ela fez, descarte as alterações locais e refaça as suas.</span> <button class="btn small danger" id="c-desc">Descartar alterações antigas</button></div>` : '') + `
+  $('#main').innerHTML = (S.conflito ? `<div class="banner"><span>As alterações deste navegador foram feitas sobre uma versão antiga. Outra pessoa publicou uma versão mais nova. Para não apagar o que ela fez, descarte as alterações locais e refaça as suas.</span> <button class="btn small danger" id="c-desc">Descartar alterações antigas</button></div>` : '') + `
   <div class="card">
     <h3>Publicar alterações</h3>
-    ${!S.pendente && !S.usuariosAlterados ? '<p>Não há alterações pendentes. Tudo o que está no sistema já está publicado.</p>' : `
-    <p>As alterações abaixo estão salvas só neste navegador. Para valerem para todos os usuários e computadores, baixe os arquivos e envie ao GitHub:</p>
+    ${!S.pendente && !S.usuariosAlterados ? '<p>Nenhuma alteração pendente.</p>' : `
+    <p>Alterações salvas apenas neste navegador. Para publicá-las:</p>
     <ol class="steps">
       ${S.pendente?`<li>Baixe o <b>dados.enc</b>: <button class="btn small" id="p-dados">Baixar dados.enc</button></li>`:''}
       ${anx.length?`<li>Baixe os anexos novos (${anx.length}): ${anx.length>1?`<button class="btn small" id="p-anx-all">Baixar todos os anexos</button> <span class="hint">(se o navegador perguntar, permita vários downloads)</span><br>`:''}${anx.map((p,i)=>`<button class="btn small sec" data-anx="${esc(p)}">${esc(p.replace('anexos/',''))}</button>`).join(' ')}</li>`:''}
@@ -1667,7 +1695,7 @@ function viewPublicar(){
     <div class="msg" id="p-msg"></div>
     <p style="margin-top:16px"><button class="btn danger small" id="p-desc">Descartar alterações não publicadas</button></p>`}
   </div>
-  <div class="card"><h3>Histórico recente</h3>
+  <div class="card"><h3>Histórico</h3>
     ${hist.length ? `<table class="tbl"><thead><tr><th>Quando</th><th>Quem</th><th>O quê</th></tr></thead><tbody>${hist.map(h=>`<tr><td style="white-space:nowrap">${esc(fmtQuando(h.quando))}</td><td>${esc(h.quem)}</td><td>${esc(h.acao)}</td></tr>`).join('')}</tbody></table>` : '<p class="hint">Sem registros.</p>'}
   </div>`;
   const pd = $('#p-dados'); if (pd) pd.onclick = async () => {
